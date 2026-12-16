@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Arduino Uno R3 Official -->
+    <usb-device vendor-id="9025" product-id="67" />
+    <!-- Arduino Mega / Uno -->
+    <usb-device vendor-id="9025" product-id="1" />
+    <!-- CH340 (Common Uno/Nano Clone) -->
+    <usb-device vendor-id="6790" product-id="29987" />
+    <!-- CP2102 -->
+    <usb-device vendor-id="4292" product-id="60000" />
+    <!-- FTDI FT232R -->
+    <usb-device vendor-id="1027" product-id="24577" />
+    <!-- Generic CDC ACM -->
+    <usb-device class="2" subclass="2" protocol="1" />
+    <!-- Fallback -->
+    <usb-device />
+</resources>

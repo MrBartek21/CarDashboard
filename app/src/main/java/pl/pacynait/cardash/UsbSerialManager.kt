@@ -104,16 +104,13 @@ class UsbSerialManager(
 
         if (port != null) return
 
-        val drivers = UsbSerialProber
-            .getDefaultProber()
-            .findAllDrivers(usbManager)
-
-        if (drivers.isEmpty()) {
+        val deviceList = usbManager.deviceList.values
+        if (deviceList.isEmpty()) {
             listener.onStatus("WAITING FOR USB")
             return
         }
 
-        val device = drivers.first().device
+        val device = deviceList.first()
 
         if (!usbManager.hasPermission(device)) {
 
@@ -145,12 +142,16 @@ class UsbSerialManager(
         disconnect()
 
         try {
+            val device = usbManager.deviceList.values.firstOrNull() ?: run {
+                listener.onStatus("WAITING FOR USB")
+                return
+            }
 
-            val driver = UsbSerialProber
-                .getDefaultProber()
-                .findAllDrivers(usbManager)
-                .firstOrNull()
-                ?: return
+            val driver = UsbSerialProber.getDefaultProber().probeDevice(device)
+                ?: run {
+                    listener.onStatus("USB DRIVER NOT FOUND")
+                    return
+                }
 
             val connection = usbManager.openDevice(driver.device)
                 ?: throw Exception("Cannot open USB device")
